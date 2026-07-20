@@ -3,6 +3,7 @@ import { getSession } from "@/lib/getSession";
 import Product from "@/lib/models/Product";
 import Review from "@/lib/models/Review";
 import { isValidObjectId } from "mongoose";
+import ConnectDB from "@/lib/connectDB";
 
 export async function GET(_Req: Request,{
   params,
@@ -16,6 +17,7 @@ export async function GET(_Req: Request,{
       return Response.json("Invalid Product Id", { status: 400 });
     }
 
+    await ConnectDB();
     const product: ProductInterface | null = await Product.findById(
       String(productId)
     )
@@ -59,6 +61,7 @@ export async function POST(
     const body = await request.json();
     const { rating, comment } = body;
 
+    await ConnectDB();
     const product: ProductInterface | null = await Product.findById(productId);
 
     if (!product) {
@@ -105,6 +108,7 @@ export async function PATCH(
     const body = await request.json();
     const { rating, comment, reviewId } = body;
 
+    await ConnectDB();
     const product: ProductInterface | null = await Product.findById(
       String(productId)
     );
@@ -149,6 +153,7 @@ export async function DELETE(
     const body = await request.json();
     const { reviewId } = body;
 
+    await ConnectDB();
     const product: ProductInterface | null = await Product.findById(
       String(productId)
     );
